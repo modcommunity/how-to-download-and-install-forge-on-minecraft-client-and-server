@@ -18,6 +18,7 @@ Forge is a classic modding platform that has kept the modding scene in Minecraft
         - [Running the Installer](#running-the-installer)
 - [Notes](#notes)
     - [Automatic Restarts](#automatic-restarts)
+- [Using The GameSpice App (Experimental)](#using-the-gamespice-app-experimental)
 - [See Also](#see-also)
 - [Conclusion](#conclusion)
 
@@ -198,6 +199,29 @@ screen -r mc-forge
 ```
 
 **NOTE**: If only one session is running, you can simply use `screen -r` to reattach without specifying the session name.
+
+## Using The GameSpice App (Experimental)
+[**GameSpice**](https://gamespice.net) is our **open source** gaming platform for games, mods, servers, and addons, and the [GameSpice App](https://gamespice.net/app) is its desktop home (Windows, Linux, and macOS). **The app is experimental and only partially tested**, so use it **alongside** the Forge installer or your usual launcher, not instead of it. The source is on [GitHub](https://github.com/gamespice-platform/app) (GPL-3.0), and bugs go in its [issues](https://github.com/gamespice-platform/app/issues).
+
+Minecraft is in the app's supported game list, and it can set up a sandbox that uses Forge. Remember this is **untested**: none of the per-game mod deployments are verified yet.
+
+**Install:** on Linux run `curl -fsSL https://gamespice.net/install.sh | sh` (no root needed). On Windows or macOS, download the installer from the [releases page](https://github.com/gamespice-platform/app/releases) (`setup.exe`/`setup.msi` or the portable build on Windows, `.dmg` on macOS). The portable build does not register the launcher or `gs://` link handler.
+
+1. Download the Forge mods you want from [CurseForge](https://www.curseforge.com/minecraft) or [Modrinth](https://modrinth.com/mods) in your browser. The app does **not** download from CurseForge or Nexus Mods itself.
+2. In the app, **import** the `.jar` (or a `.mrpack`/CurseForge modpack zip) by dragging it onto the window or using the import dialog. It becomes a "local mod" in your library.
+3. The app places the mod jar in the `mods` folder of the sandbox's game folder, which every loader reads.
+
+![GameSpice App import mod](https://raw.githubusercontent.com/modcommunity/how-to-download-and-install-forge-on-minecraft-client-and-server/main/images/gamespice-import-mod.webp)
+
+**Sandboxes** are named mod sets per game. Each Minecraft sandbox is its own instance (own `mods`, `config`, saves, and `options.txt`) and can use a loader preset such as **Forge**. Switching sandboxes does not re-download anything.
+
+![GameSpice App sandboxes](https://raw.githubusercontent.com/modcommunity/how-to-download-and-install-forge-on-minecraft-client-and-server/main/images/gamespice-sandboxes.webp)
+
+Imported mods show up in a list where you can enable, disable, and order them per sandbox.
+
+![GameSpice App local mods](https://raw.githubusercontent.com/modcommunity/how-to-download-and-install-forge-on-minecraft-client-and-server/main/images/gamespice-local-mods.webp)
+
+The app can also **adopt** mods already in a game folder and read other managers' libraries (CurseForge app, Prism, MultiMC, Vortex, r2modman). Sandboxes can be exported as a `.mrpack` or share zip.
 
 ## See Also
 * [Forge Website](https://minecraftforge.net/)
